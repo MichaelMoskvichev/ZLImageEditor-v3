@@ -7,3 +7,11 @@
 "saturation" = "Saturation";
 "textStickerRemoveTips" = "Drag here to remove";
 "hudProcessing" = "Processing";
+
+"Transform" = "Transform";
+"Filters" = "Filters";
+"Adjust" = "Adjust";
+"Draw" = "Draw";
+"Blur" = "Blur";
+"Signature" = "Signature";
+"AddText" = "Add Text";

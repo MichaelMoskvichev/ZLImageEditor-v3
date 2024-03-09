@@ -209,21 +209,9 @@ class ViewController: UIViewController {
     }
     
     func configImageEditor() {
-//        ZLImageEditorUIConfiguration.default()
-//            .languageType(.english)
-//            .customLanguageConfig(
-//                [
-//                    .cancel: "×",
-//                    .editFinish: "👌"
-//                ]
-//            )
-        
         ZLImageEditorConfiguration.default()
-            // Provide a image sticker container view
             .imageStickerContainerView(ImageStickerContainerView())
             .fontChooserContainerView(FontChooserContainerView())
-            // Custom filter
-//            .filters = [.normal]
     }
     
     @objc func pickImage() {

@@ -46,6 +46,11 @@ class ZLInputTextViewController: UIViewController {
     private lazy var cancelBtn: UIButton = {
         let btn = UIButton(type: .custom)
         btn.setTitle(localLanguageTextValue(.cancel), for: .normal)
+        if #available(iOS 11.0, *) {
+            btn.setTitleColor(UIColor(named: "customPurple"), for: .normal)
+        } else {
+            // Fallback on earlier versions
+        }
         btn.titleLabel?.font = ZLImageEditorLayout.bottomToolTitleFont
         btn.addTarget(self, action: #selector(cancelBtnClick), for: .touchUpInside)
         return btn
@@ -54,12 +59,13 @@ class ZLInputTextViewController: UIViewController {
     private lazy var doneBtn: UIButton = {
         let btn = UIButton(type: .custom)
         btn.setTitle(localLanguageTextValue(.done), for: .normal)
-        btn.setTitleColor(.zl.editDoneBtnTitleColor, for: .normal)
-        btn.backgroundColor = .zl.editDoneBtnBgColor
+        if #available(iOS 11.0, *) {
+            btn.setTitleColor(UIColor(named: "customPurple"), for: .normal)
+        } else {
+            // Fallback on earlier versions
+        }
         btn.titleLabel?.font = ZLImageEditorLayout.bottomToolTitleFont
         btn.addTarget(self, action: #selector(doneBtnClick), for: .touchUpInside)
-        btn.layer.masksToBounds = true
-        btn.layer.cornerRadius = ZLImageEditorLayout.bottomToolBtnCornerRadius
         return btn
     }()
     
@@ -70,7 +76,7 @@ class ZLInputTextViewController: UIViewController {
         textView.returnKeyType = .done
         textView.delegate = self
         textView.backgroundColor = .clear
-        textView.tintColor = .zl.editDoneBtnBgColor
+        textView.tintColor = .black
         textView.textColor = currentColor
         textView.text = text
         textView.font = font
@@ -198,7 +204,11 @@ class ZLInputTextViewController: UIViewController {
     }
     
     func setupUI() {
-        view.backgroundColor = .black
+        if #available(iOS 11.0, *) {
+            view.backgroundColor = UIColor(named: "customGray")
+        } else {
+            // Fallback on earlier versions
+        }
         
         let bgImageView = UIImageView(image: image?.zl.blurImage(level: 4))
         bgImageView.frame = view.bounds

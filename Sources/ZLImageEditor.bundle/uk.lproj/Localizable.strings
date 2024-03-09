@@ -7,3 +7,11 @@
 "saturation" = "Насиченість";
 "textStickerRemoveTips" = "Перетягніть сюди, щоб видалити";
 "hudProcessing" = "Обробка";
+
+"Transform" = "Трансформувати";
+"Filters" = "Фільтри";
+"Adjust" = "Налаштувати";
+"Draw" = "малювати";
+"Blur" = "Розмиття";
+"Signature" = "Підпис";
+"AddText" = "Додати текст";

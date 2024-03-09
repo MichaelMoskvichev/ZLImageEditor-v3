@@ -80,7 +80,7 @@ public class ZLEditImageModel: NSObject {
 open class ZLEditImageViewController: UIViewController {
     static let maxDrawLineImageWidth: CGFloat = 600
     
-    static let shadowColorFrom = UIColor.black.withAlphaComponent(0.35).cgColor
+    static let shadowColorFrom = UIColor.clear.cgColor
     
     static let shadowColorTo = UIColor.clear.cgColor
     
@@ -94,7 +94,11 @@ open class ZLEditImageViewController: UIViewController {
     
     open lazy var mainScrollView: UIScrollView = {
         let view = UIScrollView()
-        view.backgroundColor = .black
+        if #available(iOS 11.0, *) {
+            view.backgroundColor = UIColor(named: "customGray")
+        } else {
+            // Fallback on earlier versions
+        }
         view.minimumZoomScale = 1
         view.maximumZoomScale = 3
         view.delegate = self
@@ -137,7 +141,11 @@ open class ZLEditImageViewController: UIViewController {
     open lazy var cancelBtn: ZLEnlargeButton = {
         let btn = ZLEnlargeButton(type: .custom)
         btn.titleLabel?.font = ZLImageEditorLayout.bottomToolTitleFont
-        btn.setTitleColor(.white, for: .normal)
+        if #available(iOS 11.0, *) {
+            btn.setTitleColor(UIColor(named: "customPurple"), for: .normal)
+        } else {
+            // Fallback on earlier versions
+        }
         btn.setTitle(localLanguageTextValue(.cancel), for: .normal)
         btn.addTarget(self, action: #selector(cancelBtnClick), for: .touchUpInside)
         btn.enlargeInset = 30
@@ -147,9 +155,12 @@ open class ZLEditImageViewController: UIViewController {
     open lazy var doneBtn: UIButton = {
         let btn = UIButton(type: .custom)
         btn.titleLabel?.font = ZLImageEditorLayout.bottomToolTitleFont
-        btn.backgroundColor = .zl.editDoneBtnBgColor
         btn.setTitle(localLanguageTextValue(.editFinish), for: .normal)
-        btn.setTitleColor(.zl.editDoneBtnTitleColor, for: .normal)
+        if #available(iOS 11.0, *) {
+            btn.setTitleColor(UIColor(named: "customPurple"), for: .normal)
+        } else {
+            // Fallback on earlier versions
+        }
         btn.addTarget(self, action: #selector(doneBtnClick), for: .touchUpInside)
         btn.layer.masksToBounds = true
         btn.layer.cornerRadius = ZLImageEditorLayout.bottomToolBtnCornerRadius
@@ -158,7 +169,11 @@ open class ZLEditImageViewController: UIViewController {
     
     open lazy var undoBtn: ZLEnlargeButton = {
         let btn = ZLEnlargeButton(type: .custom)
-        btn.setImage(.zl.getImage("zl_undo_disable"), for: .disabled)
+        if #available(iOS 13.0, *) {
+            btn.setImage(.zl.getImage("zl_undo_disable")?.withTintColor(.black, renderingMode: .alwaysOriginal), for: .disabled)
+        } else {
+            // Fallback on earlier versions
+        }
         btn.setImage(.zl.getImage("zl_undo"), for: .normal)
         btn.adjustsImageWhenHighlighted = false
         btn.isEnabled = !editorManager.actions.isEmpty
@@ -170,7 +185,11 @@ open class ZLEditImageViewController: UIViewController {
     open lazy var redoBtn: ZLEnlargeButton = {
         let btn = ZLEnlargeButton(type: .custom)
         btn.setImage(.zl.getImage("zl_redo"), for: .normal)
-        btn.setImage(.zl.getImage("zl_redo_disable"), for: .disabled)
+        if #available(iOS 13.0, *) {
+            btn.setImage(.zl.getImage("zl_redo_disable")?.withTintColor(.black, renderingMode: .alwaysOriginal), for: .disabled)
+        } else {
+            // Fallback on earlier versions
+        }
         btn.adjustsImageWhenHighlighted = false
         btn.isEnabled = editorManager.actions.count != editorManager.redoActions.count
         btn.enlargeInset = 8
@@ -180,9 +199,9 @@ open class ZLEditImageViewController: UIViewController {
     
     open lazy var editToolCollectionView: UICollectionView = {
         let layout = UICollectionViewFlowLayout()
-        layout.itemSize = CGSize(width: 30, height: 30)
-        layout.minimumLineSpacing = 20
-        layout.minimumInteritemSpacing = 20
+        layout.itemSize = CGSize(width: 62, height: 50)
+        layout.minimumLineSpacing = 10
+        layout.minimumInteritemSpacing = 10
         layout.scrollDirection = .horizontal
         
         let view = UICollectionView(frame: .zero, collectionViewLayout: layout)
@@ -203,7 +222,11 @@ open class ZLEditImageViewController: UIViewController {
     
     open lazy var eraserBtn: ZLEnlargeButton = {
         let btn = ZLEnlargeButton(type: .custom)
-        btn.setImage(.zl.getImage("zl_eraser"), for: .normal)
+        if #available(iOS 13.0, *) {
+            btn.setImage(.zl.getImage("zl_eraser")?.withTintColor(.black, renderingMode: .alwaysOriginal), for: .normal)
+        } else {
+            // Fallback on earlier versions
+        }
         btn.addTarget(self, action: #selector(eraserBtnClick), for: .touchUpInside)
         btn.isHidden = true
         btn.layer.cornerRadius = 18
@@ -505,27 +528,44 @@ open class ZLEditImageViewController: UIViewController {
         
         mainScrollView.frame = view.bounds
         resetContainerViewFrame()
-        
+        topShadowView.backgroundColor = .white
+        topShadowView.backgroundColor = .white
+        topShadowView.layer.shadowColor = UIColor.black.cgColor
+        topShadowView.layer.shadowOpacity = 0.3
         topShadowView.frame = CGRect(x: 0, y: 0, width: view.zl.width, height: 150)
         topShadowLayer.frame = topShadowView.bounds
         cancelBtn.frame = CGRect(x: 30, y: insets.top + 10, width: 28, height: 28)
         
+        bottomShadowView.backgroundColor = .white
+        bottomShadowView.layer.shadowColor = UIColor.gray.cgColor
+        bottomShadowView.layer.shadowOpacity = 0.3
+        bottomShadowView.layer.shadowOffset = CGSize(width: -1, height: 1)
         bottomShadowView.frame = CGRect(x: 0, y: view.zl.height - 150 - insets.bottom, width: view.zl.width, height: 150 + insets.bottom)
         bottomShadowLayer.frame = bottomShadowView.bounds
         
-        let cancelBtnW = localLanguageTextValue(.cancel)
-            .zl.boundingRect(
-                font: ZLImageEditorLayout.bottomToolTitleFont,
-                limitSize: CGSize(width: CGFloat.greatestFiniteMagnitude, height: 28)
-            ).width
-        cancelBtn.frame = CGRect(x: 20, y: 60, width: cancelBtnW, height: 30)
-        redoBtn.frame = CGRect(x: view.zl.width - 15 - 30, y: 60, width: 30, height: 30)
-        undoBtn.frame = CGRect(x: redoBtn.zl.left - 15 - 30, y: 60, width: 30, height: 30)
+//        let cancelBtnW = localLanguageTextValue(.cancel)
+//            .zl.boundingRect(
+//                font: ZLImageEditorLayout.bottomToolTitleFont,
+//                limitSize: CGSize(width: CGFloat.greatestFiniteMagnitude, height: 28)
+//            ).width
+//        cancelBtn.frame = CGRect(x: 20, y: 60, width: cancelBtnW, height: 30)
+//        redoBtn.frame = CGRect(x: view.zl.width - 15 - 30, y: 60, width: 30, height: 30)
+//        undoBtn.frame = CGRect(x: redoBtn.zl.left - 15 - 30, y: 60, width: 30, height: 30)
         
         eraserBtn.frame = CGRect(x: 20, y: 30 + (drawColViewH - 36) / 2, width: 36, height: 36)
         eraserBtnBgBlurView.frame = eraserBtn.frame
         eraserLineView.frame = CGRect(x: eraserBtn.zl.right + 11, y: eraserBtn.frame.midY - 10, width: 1, height: 20)
         drawColorCollectionView?.frame = CGRect(x: eraserLineView.zl.right + 11, y: 30, width: view.zl.width - eraserLineView.zl.right - 31, height: drawColViewH)
+        
+        //new
+        cancelBtn.frame = CGRect(x: 20, y: 60, width: 72, height: 30)
+        doneBtn.frame = CGRect(x: view.zl.width - 20 - 72, y: 60, width: 72, height: 30)
+
+        redoBtn.frame = CGRect(x: view.zl.width - 15 - 30, y: 12, width: 30, height: 30)
+        undoBtn.frame = CGRect(x: redoBtn.zl.left - 15 - 30, y: 12, width: 30, height: 30)
+        
+        filterCollectionView?.frame = CGRect(x: 20, y: 4, width: view.zl.width - 40, height: filterColViewH)
+        filterCollectionView?.backgroundColor = .white
         
         adjustCollectionView?.frame = CGRect(x: 20, y: 20, width: view.zl.width - 40, height: adjustColViewH)
         if ZLImageEditorUIConfiguration.default().adjustSliderType == .vertical {
@@ -541,7 +581,7 @@ open class ZLEditImageViewController: UIViewController {
             )
         }
         
-        filterCollectionView?.frame = CGRect(x: 20, y: 0, width: view.zl.width - 40, height: filterColViewH)
+        filterCollectionView?.frame = CGRect(x: 20, y: 6, width: view.zl.width - 40, height: filterColViewH)
         
         ashbinView.frame = CGRect(
             x: (view.zl.width - ashbinSize.width) / 2,
@@ -560,9 +600,9 @@ open class ZLEditImageViewController: UIViewController {
         
         let doneBtnH = ZLImageEditorLayout.bottomToolBtnH
         let doneBtnW = localLanguageTextValue(.editFinish).zl.boundingRect(font: ZLImageEditorLayout.bottomToolTitleFont, limitSize: CGSize(width: CGFloat.greatestFiniteMagnitude, height: doneBtnH)).width + 20
-        doneBtn.frame = CGRect(x: view.zl.width - 20 - doneBtnW, y: toolY - 2, width: doneBtnW, height: doneBtnH)
-        
-        editToolCollectionView.frame = CGRect(x: 20, y: toolY, width: view.zl.width - 20 - 20 - doneBtnW - 20, height: 30)
+//        doneBtn.frame = CGRect(x: view.zl.width - 20 - doneBtnW, y: toolY - 2, width: doneBtnW, height: doneBtnH)
+        editToolCollectionView.frame = CGRect(x: 0, y: toolY, width: view.zl.width - 10, height: 60)
+//        editToolCollectionView.frame = CGRect(x: 20, y: toolY, width: view.zl.width - 20 - 20 - doneBtnW - 20, height: 30)
         
         if !drawPaths.isEmpty {
             drawLine()
@@ -651,7 +691,7 @@ open class ZLEditImageViewController: UIViewController {
     }
     
     func setupUI() {
-        view.backgroundColor = .black
+        view.backgroundColor = .white
         
         view.addSubview(mainScrollView)
         mainScrollView.addSubview(containerView)
@@ -662,13 +702,16 @@ open class ZLEditImageViewController: UIViewController {
         view.addSubview(topShadowView)
         topShadowView.layer.addSublayer(topShadowLayer)
         topShadowView.addSubview(cancelBtn)
-        topShadowView.addSubview(undoBtn)
-        topShadowView.addSubview(redoBtn)
+//        topShadowView.addSubview(undoBtn)
+//        topShadowView.addSubview(redoBtn)
+        topShadowView .addSubview(doneBtn)
         
         view.addSubview(bottomShadowView)
         bottomShadowView.layer.addSublayer(bottomShadowLayer)
         bottomShadowView.addSubview(editToolCollectionView)
-        bottomShadowView.addSubview(doneBtn)
+//        bottomShadowView.addSubview(doneBtn)
+        bottomShadowView.addSubview(undoBtn)
+        bottomShadowView.addSubview(redoBtn)
         
         if tools.contains(.draw) {
             bottomShadowView.addSubview(eraserBtnBgBlurView)
@@ -753,7 +796,7 @@ open class ZLEditImageViewController: UIViewController {
             if let selectedAdjustTool = selectedAdjustTool {
                 changeAdjustTool(selectedAdjustTool)
             }
-            adjustSlider?.beginAdjust = {  [weak self] in
+            adjustSlider?.beginAdjust = { [weak self] in
                 guard let `self` = self else { return }
                 self.preAdjustStatus = self.currentAdjustStatus
             }
@@ -1781,7 +1824,7 @@ extension ZLEditImageViewController: UICollectionViewDataSource, UICollectionVie
             cell.imageView.image = image
             
             if currentFilter === filter {
-                cell.nameLabel.textColor = .zl.toolTitleTintColor
+                cell.nameLabel.textColor = UIColor.black
             } else {
                 cell.nameLabel.textColor = .zl.toolTitleNormalColor
             }
@@ -1798,9 +1841,9 @@ extension ZLEditImageViewController: UICollectionViewDataSource, UICollectionVie
             cell.imageView.isHighlighted = isSelected
             
             if isSelected {
-                cell.nameLabel.textColor = .zl.toolTitleTintColor
+                cell.nameLabel.textColor = .black//.zl.toolTitleTintColor
             } else {
-                cell.nameLabel.textColor = .zl.toolTitleNormalColor
+                cell.nameLabel.textColor = .black//.zl.toolTitleNormalColor
             }
             
             return cell
@@ -1811,18 +1854,18 @@ extension ZLEditImageViewController: UICollectionViewDataSource, UICollectionVie
         if collectionView == editToolCollectionView {
             let toolType = tools[indexPath.row]
             switch toolType {
-            case .draw:
-                drawBtnClick()
             case .clip:
                 clipBtnClick()
-            case .imageSticker:
-                imageStickerBtnClick()
-            case .textSticker:
-                textStickerBtnClick()
-            case .mosaic:
-                mosaicBtnClick()
             case .filter:
                 filterBtnClick()
+            case .textSticker:
+                textStickerBtnClick()
+            case .draw:
+                drawBtnClick()
+            case .imageSticker:
+                imageStickerBtnClick()
+            case .mosaic:
+                mosaicBtnClick()
             case .adjust:
                 adjustBtnClick()
             }

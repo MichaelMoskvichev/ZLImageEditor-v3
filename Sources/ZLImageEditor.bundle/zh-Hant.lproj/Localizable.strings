@@ -7,3 +7,11 @@
 "saturation" = "飽和度";
 "textStickerRemoveTips" = "拖到此處刪除";
 "hudProcessing" = "正在處理";
+
+"Transform" = "轉換";
+"Filters" = "過濾器";
+"Adjust" = "調整";
+"Draw" = "畫";
+"Blur" = "模糊";
+"Signature" = "簽名";
+"AddText" = "新增文字";

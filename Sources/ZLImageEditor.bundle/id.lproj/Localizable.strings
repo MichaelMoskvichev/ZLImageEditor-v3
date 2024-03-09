@@ -7,3 +7,12 @@
 "saturation" = "Saturasi";
 "textStickerRemoveTips" = "Seret ke sini untuk menghapus";
 "hudProcessing" = "Memproses";
+
+"Transform" = "Mengubah";
+"Filters" = "Filter";
+"Adjust" = "Menyesuaikan";
+"Draw" = "Menggambar";
+"Blur" = "Mengaburkan";
+"Signature" = "Tanda tangan";
+"AddText" = "Tambahkan teks";
+ 
