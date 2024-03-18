@@ -34,18 +34,22 @@ class ZLEditToolCell: UICollectionViewCell {
                 icon.image = .zl.getImage("zl_drawLine")
                 icon.highlightedImage = .zl.getImage("zl_drawLine_selected")
                 nameLabel.text = localLanguageTextValue(.draw)
+                crown.image = UIImage(named: "")
             case .clip:
                 icon.image = .zl.getImage("zl_clip")
                 icon.highlightedImage = .zl.getImage("zl_clip")
                 nameLabel.text = localLanguageTextValue(.transform)
+                crown.image = UIImage(named: "")
             case .imageSticker:
                 icon.image = .zl.getImage("zl_imageSticker")
                 icon.highlightedImage = .zl.getImage("zl_imageSticker")
                 nameLabel.text = localLanguageTextValue(.signature)
+                crown.image = UIImage(named: "crown")
             case .textSticker:
                 icon.image = .zl.getImage("zl_textSticker")
                 icon.highlightedImage = .zl.getImage("zl_textSticker")
                 nameLabel.text = localLanguageTextValue(.addText)
+                crown.image = UIImage(named: "crown")
             case .mosaic:
                 if #available(iOS 13.0, *) {
                     icon.image = .zl.getImage("zl_mosaic")?.withTintColor(.black, renderingMode: .alwaysOriginal)
@@ -58,10 +62,12 @@ class ZLEditToolCell: UICollectionViewCell {
                     // Fallback on earlier versions
                 }
                 nameLabel.text = localLanguageTextValue(.blur)
+                crown.image = UIImage(named: "")
             case .filter:
                 icon.image = .zl.getImage("zl_filter")
                 icon.highlightedImage = .zl.getImage("zl_filter_selected")
                 nameLabel.text = localLanguageTextValue(.filters)
+                crown.image = UIImage(named: "")
             case .adjust:
                 if #available(iOS 13.0, *) {
                     icon.image = .zl.getImage("zl_adjust")?.withTintColor(.black, renderingMode: .alwaysOriginal)
@@ -74,6 +80,7 @@ class ZLEditToolCell: UICollectionViewCell {
                     // Fallback on earlier versions
                 }
                 nameLabel.text = localLanguageTextValue(.adjust)
+                crown.image = UIImage(named: "")
             }
             if let color = UIColor.zl.toolIconHighlightedColor {
                 icon.highlightedImage = icon.highlightedImage?
@@ -82,9 +89,17 @@ class ZLEditToolCell: UICollectionViewCell {
         }
     }
     
+    lazy var crown: UIImageView = {
+        let view = UIImageView()
+        view.frame = CGRect(x: (bounds.width + 14) / 2, y: -6, width: 15, height: 15)
+        view.contentMode = .scaleAspectFit
+        view.clipsToBounds = true
+        return view
+    }()
+    
     lazy var icon: UIImageView = {
         let view = UIImageView()
-        view.frame = CGRect(x: (bounds.width - 24) / 2, y: 0, width: 24, height: 24)
+        view.frame = CGRect(x: (bounds.width - 24) / 2, y: 4, width: 24, height: 24)
         view.contentMode = .scaleAspectFit
         view.clipsToBounds = true
         return view
@@ -100,13 +115,13 @@ class ZLEditToolCell: UICollectionViewCell {
         label.lineBreakMode = .byCharWrapping
         return label
     }()
-
     
     override init(frame: CGRect) {
         super.init(frame: frame)
         
         contentView.addSubview(icon)
         contentView.addSubview(nameLabel)
+        contentView.addSubview(crown)
     }
     
     @available(*, unavailable)
